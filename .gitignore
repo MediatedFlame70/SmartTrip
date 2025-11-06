@@ -1,0 +1,35 @@
+# Node / Vite
+node_modules/
+dist/
+.cache/
+.eslintcache
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Env keys
+.env
+.env.*
+
+# Firebase
+.firebase/
+.firebaserc.local
+
+# Coverage
+coverage/
+
+# Build artifacts
+*.local
+*.log
+
+# OS
+Desktop.ini

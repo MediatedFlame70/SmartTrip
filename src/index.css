@@ -1,0 +1,402 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Vintage Theme */
+:root {
+  --vintage-sepia: #f4f3ee;
+  --vintage-beige: #e8dcc0;
+  --vintage-brown: #8b6f47;
+  --vintage-olive: #6b7c32;
+  --vintage-dark-brown: #3d2f1f;
+  --vintage-cream: #faf9f4;
+  --z-dropdown: 99999; /* topmost layer for dropdown portals */
+}
+
+body {
+  font-family: 'Cormorant Garamond', serif;
+  background-color: var(--vintage-cream);
+  color: var(--vintage-dark-brown);
+}
+
+.vintage-heading {
+  font-family: 'Playfair Display', serif;
+  color: var(--vintage-dark-brown);
+}
+
+.vintage-card {
+  background: var(--vintage-sepia);
+  border: 1px solid var(--vintage-beige);
+  box-shadow: 0 4px 6px rgba(139, 111, 71, 0.1);
+}
+
+.vintage-button {
+  background: var(--vintage-brown);
+  color: var(--vintage-cream);
+  transition: all 0.3s ease;
+}
+
+.vintage-button:hover {
+  background: var(--vintage-dark-brown);
+  transform: translateY(-1px);
+}
+
+/* Enhanced UI Components */
+.card {
+  transition: box-shadow 300ms ease, transform 300ms ease;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 2px solid var(--vintage-beige);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(139, 111, 71, 0.12);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(139, 111, 71, 0.18);
+  border-color: rgba(107, 124, 50, 0.4);
+}
+
+.input-field {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--vintage-beige);
+  border-radius: 14px;
+  font-weight: 500;
+  color: var(--vintage-brown);
+  backdrop-filter: blur(10px);
+  transition: all 250ms ease-in-out;
+  font-size: 15px;
+}
+
+.input-field::placeholder {
+  color: rgba(139, 111, 71, 0.5);
+}
+
+.input-field:hover {
+  border-color: var(--vintage-olive);
+  box-shadow: 0 6px 20px rgba(107, 124, 50, 0.12);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--vintage-olive);
+  box-shadow: 0 0 0 4px rgba(107, 124, 50, 0.15);
+  background: rgba(255, 255, 255, 0.98);
+}
+
+.btn-primary {
+  padding: 14px 28px;
+  background: linear-gradient(135deg, var(--vintage-brown) 0%, var(--vintage-dark-brown) 100%);
+  color: var(--vintage-cream);
+  font-weight: 600;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 250ms ease-in-out;
+  font-size: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--vintage-dark-brown) 0%, #2d1f10 100%);
+  box-shadow: 0 12px 32px rgba(139, 111, 71, 0.4);
+  transform: translateY(-3px);
+}
+
+.btn-primary:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(139, 111, 71, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  padding: 14px 28px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--vintage-brown);
+  font-weight: 600;
+  border: 2px solid var(--vintage-brown);
+  border-radius: 14px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 250ms ease-in-out;
+  font-size: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-secondary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--vintage-brown);
+  transition: left 0.3s ease;
+  z-index: -1;
+}
+
+.btn-secondary:hover::before {
+  left: 0;
+}
+
+.btn-secondary:hover {
+  color: white;
+  border-color: var(--vintage-dark-brown);
+  box-shadow: 0 10px 28px rgba(139, 111, 71, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-secondary:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(139, 111, 71, 0.3);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  padding: 8px 16px;
+  color: var(--vintage-olive);
+  font-weight: 500;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 200ms ease-in-out;
+}
+
+.btn-ghost:hover {
+  background: rgba(107, 124, 50, 0.1);
+  color: var(--vintage-brown);
+}
+
+.btn-ghost:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(107, 124, 50, 0.3);
+}
+
+.vintage-nav {
+  background: rgba(244, 243, 238, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--vintage-beige);
+}
+
+.sepia-mode {
+  filter: sepia(0.3) contrast(1.1);
+}
+
+/* Enhanced Visual Elements */
+.destination-card {
+  transition: all 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.destination-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(107, 124, 50, 0.05) 0%, rgba(139, 111, 71, 0.05) 100%);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.destination-card:hover::before {
+  opacity: 1;
+}
+
+.destination-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(139, 111, 71, 0.25);
+}
+
+.destination-card:hover .destination-image {
+  transform: scale(1.08);
+}
+
+.destination-image {
+  transition: transform 400ms ease;
+}
+
+/* Loading and States */
+.pulse-vintage {
+  animation: pulse-vintage 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-vintage {
+  0%, 100% {
+    opacity: 1;
+    background-color: rgba(244, 243, 238, 0.8);
+  }
+  50% {
+    opacity: 0.7;
+    background-color: var(--vintage-beige);
+  }
+}
+
+/* Floating Elements */
+.floating-action {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Shimmer Effect */
+.shimmer {
+  background: linear-gradient(90deg, 
+    rgba(244, 243, 238, 0.8) 25%, 
+    rgba(232, 220, 192, 0.8) 50%, 
+    rgba(244, 243, 238, 0.8) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vintage-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vintage-beige);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vintage-brown);
+}
+
+/* Z-Index Hierarchy - Fix Overlapping Issues */
+.z-dropdown-base {
+  z-index: 1000;
+}
+
+.z-dropdown-active {
+  z-index: 1010;
+}
+
+.z-modal {
+  z-index: 1020;
+}
+
+.z-tooltip {
+  z-index: 1030;
+}
+
+.z-notification {
+  z-index: 1040;
+}
+
+/* Dropdown Positioning Fix */
+.dropdown-container {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 4rem; /* Extra space for dropdown options */
+}
+
+.dropdown-container.active {
+  z-index: 1010;
+}
+
+.dropdown-options {
+  position: absolute;
+  z-index: 9999 !important; /* Highest z-index to ensure it's always on top */
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 8px;
+  box-shadow: 0 25px 50px rgba(139, 111, 71, 0.25) !important;
+  /* Ensure it's positioned above everything */
+  isolation: isolate;
+  will-change: transform;
+}
+
+/* Form Elements Spacing */
+.form-grid {
+  gap: 2.5rem; /* Increased gap between form elements */
+}
+
+.form-element {
+  margin-bottom: 2rem; /* Additional bottom margin */
+}
+
+/* Prevent Dropdown Overlap */
+.dropdown-container:not(.active) {
+  z-index: 1;
+}
+
+.dropdown-container.active ~ .dropdown-container {
+  z-index: 0; /* Lower z-index for subsequent dropdowns */
+}
+
+/* Force dropdown options to appear above everything */
+.dropdown-container.active .dropdown-options,
+.dropdown-options {
+  z-index: 99999 !important;
+  position: absolute !important;
+  background: white !important;
+  border: 2px solid var(--vintage-olive) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 25px 50px rgba(139, 111, 71, 0.3) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+/* Ensure no parent container clips the trigger; the menu itself uses a portal */
+.select-trigger {
+  isolation: isolate;
+}
